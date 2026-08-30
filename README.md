@@ -2,7 +2,7 @@
 
 An interactive 2.5D diorama and climate feedback simulation exploring how human emissions, forest sinks, and ocean absorption shape atmospheric CO₂, ocean acidification, and planetary temperature anomalies over a 50-year horizon (2026–2075).
 
-![Earth Carbon Impact](https://raw.githubusercontent.com/aanukpy/carbon-cycle-sim/main/preview.png) *(or local preview)*
+![Earth Carbon Impact](https://raw.githubusercontent.com/aanukpy/carbon-cycle/main/preview.png) *(or local preview)*
 
 ## 🌍 Features
 - **2.5D Geographic Diorama**: Interactive visual modeling of real-world regional boundaries (India, USA, Brazil, Indonesia, EU) with animated particle smoke plumes, photosynthesizing canopy, and ocean flux.
