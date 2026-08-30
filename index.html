@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth Carbon Impact | How Carbon Flows Shape Our Planet</title>
+    <meta name="description" content="Explore how human emissions, forest sinks, and ocean absorption shape global climate, atmospheric CO2, and marine ecosystems.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation Header -->
+        <header class="app-header">
+            <div class="brand-title">
+                <div class="brand-icon">🌍</div>
+                <div class="brand-text">
+                    <h1>Earth Carbon Impact</h1>
+                    <p class="brand-subtitle">How Human Choices & Natural Sinks Shape Our Planet</p>
+                </div>
+            </div>
+            
+            <div class="header-status-pills">
+                <div class="status-pill active-badge" id="modelActiveBadge">
+                    <span class="pulse-dot"></span>
+                    <span>Live Interactive Map</span>
+                </div>
+                <div class="status-pill model-badge" id="horizonBadge">
+                    <span>⏱️ 50-Year Outlook (2026–2075)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main 3-Column Layout: Left Controls, Center Grand Map, Right Telemetry Values -->
+        <main class="main-simulation-grid">
+            
+            <!-- 1. LEFT COLUMN: Mode Switcher & Sleek Control Panel -->
+            <aside class="control-panel-aside" id="controlPanel">
+                <!-- Mode Switcher Segmented Control -->
+                <div class="mode-switcher-tabs">
+                    <button type="button" class="mode-tab-btn active" id="tabCustomBtn">
+                        <span>🛠️ Custom Controls</span>
+                    </button>
+                    <button type="button" class="mode-tab-btn" id="tabScenariosBtn">
+                        <span>🚨 Climate Scenarios</span>
+                    </button>
+                </div>
+
+                <!-- VIEW A: SLEEK & SPACIOUS CUSTOM CONTROLS MODE (Default View) -->
+                <div class="mode-view-panel" id="customView">
+                    <!-- Country Selector -->
+                    <div class="sleek-country-box">
+                        <span class="box-icon">🌐</span>
+                        <select id="countrySelect" class="sleek-country-dropdown">
+                            <option value="india" selected>🇮🇳 India (Current Baseline)</option>
+                            <option value="usa">🇺🇸 USA (Current Baseline)</option>
+                            <option value="brazil">🇧🇷 Brazil / Amazon (Current Baseline)</option>
+                            <option value="china">🇨🇳 China (Current Baseline)</option>
+                            <option value="indonesia">🇮🇩 Indonesia (Current Baseline)</option>
+                        </select>
+                    </div>
+
+                    <!-- 4 Spacious, Clean Slider Cards -->
+                    <div class="sleek-sliders-wrapper">
+                        <!-- Forest / Land Cover -->
+                        <div class="sleek-lever-card" data-category="forest">
+                            <div class="lever-header">
+                                <div class="lever-title-group">
+                                    <span class="lever-emoji">🌳</span>
+                                    <span class="lever-name">Forest & Land</span>
+                                </div>
+                                <span class="lever-status-badge badge-forest" id="forestValBadge">Balanced (95%)</span>
+                            </div>
+                            <div class="slider-track-container">
+                                <input type="range" id="forestRange" min="0.3" max="1.8" step="0.05" value="0.95">
+                            </div>
+                            <div class="lever-quick-labels">
+                                <span class="quick-tick" data-target="forest" data-val="0.5">Deforest</span>
+                                <span class="quick-tick" data-target="forest" data-val="1.0">Balanced</span>
+                                <span class="quick-tick" data-target="forest" data-val="1.5">Reforest</span>
+                            </div>
+                        </div>
+
+                        <!-- Fossil Fuels -->
+                        <div class="sleek-lever-card" data-category="fossil">
+                            <div class="lever-header">
+                                <div class="lever-title-group">
+                                    <span class="lever-emoji">⛏️</span>
+                                    <span class="lever-name">Fossil Fuels</span>
+                                </div>
+                                <span class="lever-status-badge badge-fossil" id="fossilValBadge">Heavy (140%)</span>
+                            </div>
+                            <div class="slider-track-container">
+                                <input type="range" id="fossilRange" min="0.2" max="2.0" step="0.05" value="1.40">
+                            </div>
+                            <div class="lever-quick-labels">
+                                <span class="quick-tick" data-target="fossil" data-val="0.4">Phase-out</span>
+                                <span class="quick-tick" data-target="fossil" data-val="1.0">Moderate</span>
+                                <span class="quick-tick" data-target="fossil" data-val="1.6">Heavy</span>
+                            </div>
+                        </div>
+
+                        <!-- Industry & Energy -->
+                        <div class="sleek-lever-card" data-category="industry">
+                            <div class="lever-header">
+                                <div class="lever-title-group">
+                                    <span class="lever-emoji">🏭</span>
+                                    <span class="lever-name">Industry & Energy</span>
+                                </div>
+                                <span class="lever-status-badge badge-industry" id="industryValBadge">Smokestacks (130%)</span>
+                            </div>
+                            <div class="slider-track-container">
+                                <input type="range" id="industryRange" min="0.2" max="2.0" step="0.05" value="1.30">
+                            </div>
+                            <div class="lever-quick-labels">
+                                <span class="quick-tick" data-target="industry" data-val="0.4">Clean Grid</span>
+                                <span class="quick-tick" data-target="industry" data-val="1.0">Balanced</span>
+                                <span class="quick-tick" data-target="industry" data-val="1.6">Intensive</span>
+                            </div>
+                        </div>
+
+                        <!-- Ocean Blue Sink -->
+                        <div class="sleek-lever-card" data-category="ocean">
+                            <div class="lever-header">
+                                <div class="lever-title-group">
+                                    <span class="lever-emoji">🌊</span>
+                                    <span class="lever-name">Ocean Blue Sink</span>
+                                </div>
+                                <span class="lever-status-badge badge-ocean" id="oceanValBadge">Natural (95%)</span>
+                            </div>
+                            <div class="slider-track-container">
+                                <input type="range" id="oceanRange" min="0.4" max="1.8" step="0.05" value="0.95">
+                            </div>
+                            <div class="lever-quick-labels">
+                                <span class="quick-tick" data-target="ocean" data-val="0.6">Stressed</span>
+                                <span class="quick-tick" data-target="ocean" data-val="1.0">Natural</span>
+                                <span class="quick-tick" data-target="ocean" data-val="1.5">Protected</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW B: PRESET CLIMATE SCENARIOS MODE -->
+                <div class="mode-view-panel hidden" id="scenariosView">
+                    <div class="scenario-select-box">
+                        <label for="scenarioSelect" class="scenario-box-label">
+                            <span>🚨 Select Climate Scenario</span>
+                        </label>
+                        <select id="scenarioSelect" class="scenario-dropdown">
+                            <option value="amazon_deforestation" selected>🪓 1. Amazon Rainforest Deforestation</option>
+                            <option value="fossil_surge">🏭 2. High-Emissions Fossil Surge</option>
+                            <option value="ocean_acidification">🌊 3. Severe Ocean Acidification</option>
+                            <option value="green_transition">🌿 4. Net-Zero Clean Transition</option>
+                        </select>
+                    </div>
+
+                    <!-- Scenario Overview Card -->
+                    <div class="scenario-details-card" id="scenarioDetailsCard">
+                        <div class="scenario-meta-row">
+                            <span class="scenario-target-badge" id="scenTargetBadge">📍 Region: 🇧🇷 Brazil / Amazon</span>
+                            <span class="scenario-type-badge" id="scenTypeBadge">Ecological Crisis</span>
+                        </div>
+                        <h4 class="scenario-title" id="scenTitle">Amazon Rainforest Deforestation</h4>
+                        <p class="scenario-desc" id="scenDesc">
+                            Severe agricultural clear-cutting and forest dieback turn Earth's largest tropical rainforest into a net carbon source.
+                        </p>
+
+                        <!-- Scenario Lever Breakdown Matrix -->
+                        <div class="scenario-lever-preview">
+                            <div class="lever-pill-preview">
+                                <span class="lbl">🌳 Forest</span>
+                                <span class="val" id="scenForestVal">40% (Deforest)</span>
+                            </div>
+                            <div class="lever-pill-preview">
+                                <span class="lbl">⛏️ Fossil</span>
+                                <span class="val" id="scenFossilVal">110% (Heavy)</span>
+                            </div>
+                            <div class="lever-pill-preview">
+                                <span class="lbl">🏭 Industry</span>
+                                <span class="val" id="scenIndustryVal">90% (Balanced)</span>
+                            </div>
+                            <div class="lever-pill-preview">
+                                <span class="lbl">🌊 Ocean</span>
+                                <span class="val" id="scenOceanVal">90% (Natural)</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="customize-scenario-btn" id="customizeScenarioBtn">
+                            ✏️ Tweak Levers in Custom Mode
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Shared Simulation Action Button Bar -->
+                <div class="sim-action-container">
+                    <button id="runSimBtn" class="primary-sim-btn">
+                        <span class="btn-icon">▶</span>
+                        <span class="btn-text">Run 50-Year Simulation</span>
+                    </button>
+                    <div class="secondary-btn-group">
+                        <button id="stepSimBtn" class="secondary-sim-btn" title="Step forward 1 year">⏭ +1 Yr</button>
+                        <button id="speedToggleBtn" class="secondary-sim-btn" title="Toggle simulation speed">⚡ <span id="speedLabel">1x</span></button>
+                        <button id="resetSimBtn" class="secondary-sim-btn" title="Reset scenario">🔄 Reset</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 2. CENTER COLUMN: Grand Full-Height 2.5D Animated Regional Map -->
+            <section class="grand-map-section">
+                <div class="map-card grand-map-card">
+                    <!-- Map Card Header with Timeline Scrub Bar -->
+                    <div class="map-card-header">
+                        <div class="country-info-tag">
+                            <span class="flag-icon" id="regionFlag">🇮🇳</span>
+                            <div>
+                                <h3 id="regionName">India</h3>
+                                <p id="regionTagline" class="region-tagline">Interactive Regional Map</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 50-Year Interactive Timeline Nodes -->
+                        <div class="timeline-bar-wrapper">
+                            <div class="timeline-nodes">
+                                <button type="button" class="timeline-year-node active" data-year="2026">2026</button>
+                                <span class="timeline-connector"></span>
+                                <button type="button" class="timeline-year-node" data-year="2035">2035</button>
+                                <span class="timeline-connector"></span>
+                                <button type="button" class="timeline-year-node" data-year="2045">2045</button>
+                                <span class="timeline-connector"></span>
+                                <button type="button" class="timeline-year-node" data-year="2055">2055</button>
+                                <span class="timeline-connector"></span>
+                                <button type="button" class="timeline-year-node" data-year="2065">2065</button>
+                                <span class="timeline-connector"></span>
+                                <button type="button" class="timeline-year-node" data-year="2075">2075</button>
+                            </div>
+                        </div>
+
+                        <div class="year-badge-display">
+                            <span class="year-label" id="currentYearDisplay">2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Grand 2.5D Canvas -->
+                    <div class="canvas-wrapper grand-canvas-wrapper" id="canvasContainer">
+                        <canvas id="dioramaCanvas"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. RIGHT COLUMN: Standard Executive Carbon Telemetry -->
+            <aside class="telemetry-aside" id="telemetryPanel">
+                <div class="panel-section-header">
+                    <h2>📊 Carbon Telemetry</h2>
+                    <span class="panel-subtitle">Real-time flux & climate metrics</span>
+                </div>
+
+                <div class="vertical-telemetry-cards">
+                    <!-- Atmospheric CO2 -->
+                    <div class="telemetry-card metric-co2-card">
+                        <div class="metric-header">
+                            <span class="metric-name">Atmospheric CO₂</span>
+                            <span class="metric-icon">☁️</span>
+                        </div>
+                        <div class="metric-main-val">
+                            <span class="metric-num" id="metricCo2">422</span>
+                            <span class="metric-unit">ppm</span>
+                        </div>
+                        <div class="metric-delta delta-neutral" id="deltaCo2">
+                            ● Baseline (422 ppm)
+                        </div>
+                    </div>
+
+                    <!-- Forest Storage -->
+                    <div class="telemetry-card metric-forest-card">
+                        <div class="metric-header">
+                            <span class="metric-name">Forest Biomass Carbon</span>
+                            <span class="metric-icon">🌲</span>
+                        </div>
+                        <div class="metric-main-val">
+                            <span class="metric-num" id="metricForest">7.2</span>
+                            <span class="metric-unit">GtC</span>
+                        </div>
+                        <div class="metric-delta delta-neutral" id="deltaForest">
+                            ● Initial Forest
+                        </div>
+                    </div>
+
+                    <!-- Annual Emissions -->
+                    <div class="telemetry-card metric-emiss-card">
+                        <div class="metric-header">
+                            <span class="metric-name">Annual Fossil & Industry</span>
+                            <span class="metric-icon">🔥</span>
+                        </div>
+                        <div class="metric-main-val">
+                            <span class="metric-num" id="metricEmissions">4.2</span>
+                            <span class="metric-unit">GtC/yr</span>
+                        </div>
+                        <div class="metric-delta delta-neutral" id="deltaEmissions">
+                            ● Standard Rate
+                        </div>
+                    </div>
+
+                    <!-- Ocean Uptake & pH -->
+                    <div class="telemetry-card metric-ocean-card">
+                        <div class="metric-header">
+                            <span class="metric-name">Ocean Sink & Seawater pH</span>
+                            <span class="metric-icon">🌊</span>
+                        </div>
+                        <div class="metric-main-val">
+                            <span class="metric-num" id="metricOcean">0.90</span>
+                            <span class="metric-unit">GtC/yr</span>
+                        </div>
+                        <div class="metric-delta delta-neutral" id="deltaOcean">
+                            🌊 pH 8.12 (Healthy)
+                        </div>
+                    </div>
+
+                    <!-- Net Carbon Balance -->
+                    <div class="telemetry-card metric-net-card">
+                        <div class="metric-header">
+                            <span class="metric-name">Net Atmospheric Flow</span>
+                            <span class="metric-icon">⚖️</span>
+                        </div>
+                        <div class="metric-main-val">
+                            <span class="metric-num" id="metricNet">+1.80</span>
+                            <span class="metric-unit">GtC/yr</span>
+                        </div>
+                        <div class="metric-delta delta-neutral" id="deltaNet">
+                            🔥 Carbon Accumulating
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Chemical Reactions of Carbon Cycle -->
+                <div class="live-equation-card" id="liveEquationCard">
+                    <div class="equation-card-header">
+                        <span class="eq-card-title">🧪 Active Chemical Reactions</span>
+                        <span class="eq-status-badge delta-neutral" id="eqDeltaStatusBadge">● Baseline</span>
+                    </div>
+
+                    <!-- Chemical Reaction 1: Fossil Fuel Combustion -->
+                    <div class="chemical-reaction-row rx-combustion">
+                        <div class="rx-label-bar">
+                            <span class="rx-badge badge-orange">🔥 Fossil Fuel Combustion</span>
+                            <span class="rx-rate" id="rxRateCombustion">+4.2 GtC/yr</span>
+                        </div>
+                        <div class="rx-formula">
+                            <span class="chem-reactant">CH₄ + 2O₂</span>
+                            <span class="chem-arrow">➔</span>
+                            <span class="chem-product highlight-red">CO₂ ↑</span>
+                            <span class="chem-plus">+</span>
+                            <span class="chem-reactant">2H₂O</span>
+                        </div>
+                    </div>
+
+                    <!-- Chemical Reaction 2: Photosynthesis & Plant Biomass -->
+                    <div class="chemical-reaction-row rx-photosynthesis">
+                        <div class="rx-label-bar">
+                            <span class="rx-badge badge-green">🌲 Photosynthesis (Tree Sink)</span>
+                            <span class="rx-rate" id="rxRateForest">-1.5 GtC/yr</span>
+                        </div>
+                        <div class="rx-formula">
+                            <span class="chem-product highlight-green">6CO₂</span>
+                            <span class="chem-plus">+</span>
+                            <span class="chem-reactant">6H₂O + Light</span>
+                            <span class="chem-arrow">➔</span>
+                            <span class="chem-reactant highlight-wood">C₆H₁₂O₆ (Biomass)</span>
+                            <span class="chem-plus">+</span>
+                            <span class="chem-reactant">6O₂</span>
+                        </div>
+                    </div>
+
+                    <!-- Chemical Reaction 3: Ocean Carbonate & Acidification -->
+                    <div class="chemical-reaction-row rx-ocean">
+                        <div class="rx-label-bar">
+                            <span class="rx-badge badge-cyan">🌊 Ocean Absorption & Acidification</span>
+                            <span class="rx-rate" id="rxRateOcean">-0.9 GtC/yr</span>
+                        </div>
+                        <div class="rx-formula">
+                            <span class="chem-reactant">CO₂ + H₂O</span>
+                            <span class="chem-arrow">⇌</span>
+                            <span class="chem-reactant">H₂CO₃</span>
+                            <span class="chem-arrow">⇌</span>
+                            <span class="chem-product highlight-acid">H⁺ (Acid)</span>
+                            <span class="chem-plus">+</span>
+                            <span class="chem-reactant">HCO₃⁻</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Net Atmospheric CO2 Delta -->
+                    <div class="co2-excess-meter" id="co2ExcessBox">
+                        <span class="excess-icon" id="excessIcon">🔥</span>
+                        <div class="excess-info">
+                            <span class="excess-label" id="excessLabel">Atmospheric CO₂ Flux:</span>
+                            <span class="excess-val" id="excessValue">+89 ppm Excess CO₂ (Accumulating)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Carbon Balance Bar -->
+                <div class="carbon-balance-meter-box">
+                    <div class="meter-header-row">
+                        <span class="meter-lbl">Sources vs. Sinks</span>
+                        <span class="meter-ratio" id="meterRatioText">55% Sinks / 45% Net</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill-sinks" id="meterSinksBar" style="width: 55%;"></div>
+                        <div class="meter-fill-sources" id="meterSourcesBar" style="width: 45%;"></div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Application Script -->
+    <script type="module" src="data.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
